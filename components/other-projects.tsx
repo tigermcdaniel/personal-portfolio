@@ -5,6 +5,12 @@ import { Folder, Github, ExternalLink } from "lucide-react"
 
 const otherProjects = [
   {
+    title: "Raspberry Pi Skincare Station",
+    description: "A tiny touchscreen for my morning and evening routines. A build tutorial covering the hardware, code, and lessons learned.",
+    tech: "Raspberry Pi, JavaScript, Linux",
+    external: "/projects/skincare-station",
+  },
+  {
     title: "AI Fitness Tracker",
     description:
       "An application with AI integration that allowes the user to track their fitness goals and progress.",
@@ -77,7 +83,7 @@ export function OtherProjects() {
                     <a
                       href={project.external}
                       className="text-muted-foreground hover:text-primary transition-colors"
-                      aria-label="External link"
+                      aria-label={project.external === "/projects/skincare-station" ? "Read the skincare station tutorial" : "External link"}
                     >
                       <ExternalLink className="h-5 w-5" />
                     </a>
@@ -87,7 +93,9 @@ export function OtherProjects() {
 
               {/* Body */}
               <h4 className="mb-2 text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                {project.title}
+                {project.external === "/projects/skincare-station" ? (
+                  <a href={project.external} className="focus-visible:outline-2 focus-visible:outline-primary hover:underline underline-offset-4">{project.title}</a>
+                ) : project.title}
               </h4>
               <p className="mb-6 flex-1 text-sm text-muted-foreground leading-relaxed">
                 {project.description}
